@@ -5,67 +5,359 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edvaneo Vieira — Tecnologia, Automação e IA</title>
 <meta name="description" content="Desenvolvedor Full Stack Sênior e consultor de tecnologia, automação e IA. Mobilidade e rastreamento em tempo real.">
+<meta property="og:title" content="Edvaneo Vieira — Tecnologia, Automação e IA">
+<meta property="og:description" content="Transformo processos empresariais em operações mais inteligentes por meio de tecnologia, automação e inteligência artificial.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edvaneovieira.github.io/">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/7840360?v=4">
 <style>
-  :root { --bg:#0b1220; --card:#121c30; --text:#e8eef7; --muted:#9fb0c7; --accent:#e97a25; --line:#22314e; }
-  * { box-sizing:border-box; margin:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  main { max-width: 860px; margin: 0 auto; padding: 64px 24px 80px; }
-  .kicker { color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height:1.1; margin: 12px 0; }
-  .subtitle { color:var(--muted); font-size:1.15rem; max-width: 640px; }
-  .cta { display:inline-block; margin-top:28px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:10px; }
-  section { margin-top:56px; }
-  h2 { font-size:1.4rem; margin-bottom:16px; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
-  .card h3 { font-size:1.05rem; margin-bottom:8px; }
-  .card p, li { color:var(--muted); }
-  ul { padding-left: 20px; }
-  .tags { display:flex; flex-wrap:wrap; gap:8px; }
-  .tag { border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:.9rem; color:var(--muted); }
-  footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:.95rem; }
-  footer a { color:var(--accent); }
+  :root{
+    --bg:#0a1120; --bg-soft:#0e1830; --card:rgba(255,255,255,.04); --card-solid:#121e36;
+    --text:#eef3fb; --muted:#a7b8d0; --faint:#7e92b0;
+    --accent:#e97a25; --accent-2:#3a7bb9; --accent-deep:#194c7f;
+    --line:rgba(255,255,255,.09); --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* fundo decorativo */
+  .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 85% -5%, rgba(233,122,37,.20), transparent 62%),
+      radial-gradient(820px 520px at -10% 18%, rgba(58,123,185,.22), transparent 62%),
+      radial-gradient(640px 460px at 55% 110%, rgba(25,76,127,.28), transparent 65%),
+      var(--bg);}
+  .glow::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);}
+
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+
+  /* navegação */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+    background:rgba(10,17,32,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--accent)}
+  .brand small{display:block;font-weight:600;color:var(--faint);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-size:.94rem}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:84px 0 64px;text-align:center}
+  .avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;
+    border:3px solid transparent;
+    background:linear-gradient(var(--bg),var(--bg)) padding-box,
+               linear-gradient(135deg,var(--accent),var(--accent-2)) border-box;
+    box-shadow:var(--shadow)}
+  .kicker{margin-top:26px;color:var(--accent);font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.78rem}
+  h1{font-size:clamp(2.6rem,7vw,4.3rem);line-height:1.05;letter-spacing:-.025em;margin:14px 0 10px}
+  h1 .grad{background:linear-gradient(92deg,var(--accent) 10%,#f4a259 45%,var(--accent-2) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(1.02rem,2.6vw,1.25rem);font-weight:700;color:var(--text)}
+  .role span{color:var(--faint);font-weight:600}
+  .subtitle{color:var(--muted);font-size:1.08rem;max-width:660px;margin:18px auto 0}
+  .subtitle strong{color:var(--text)}
+  .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;
+    padding:14px 26px;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#d96a17);color:#fff;
+    box-shadow:0 14px 34px rgba(233,122,37,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(233,122,37,.42)}
+  .btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 14px;text-align:center}
+  .stat b{display:block;font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em;
+    background:linear-gradient(92deg,#fff,#c9d9ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--faint);font-size:.86rem;font-weight:600}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* seções */
+  section{padding:64px 0 8px}
+  .sec-head{margin-bottom:28px}
+  .sec-kicker{color:var(--accent);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.74rem}
+  h2{font-size:clamp(1.7rem,4.5vw,2.3rem);letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+  .sec-sub{color:var(--muted);max-width:640px;margin-top:10px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+    transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(233,122,37,.45)}
+  .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;
+    background:linear-gradient(135deg,rgba(233,122,37,.22),rgba(58,123,185,.22));
+    border:1px solid var(--line);margin-bottom:18px}
+  .card h3{font-size:1.13rem;letter-spacing:-.01em;margin-bottom:9px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .card ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+  .card li{color:var(--muted);font-size:.93rem;padding-left:22px;position:relative}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+
+  /* experiência */
+  .xp{display:grid;gap:14px}
+  .xp-item{display:flex;gap:20px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .xp-badge{flex:0 0 auto;min-width:118px;text-align:center;padding:12px 10px;border-radius:14px;
+    background:linear-gradient(150deg,var(--accent-deep),#0f3357);border:1px solid rgba(58,123,185,.4)}
+  .xp-badge b{display:block;font-size:1.28rem;letter-spacing:-.01em}
+  .xp-badge span{font-size:.74rem;color:#bcd2ec;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .xp-item h3{font-size:1.08rem;margin-bottom:5px}
+  .xp-item p{color:var(--muted);font-size:.96rem}
+  @media(max-width:560px){.xp-item{flex-direction:column}.xp-badge{min-width:0;text-align:left}}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:720px){.stack-grid{grid-template-columns:1fr}}
+  .stack-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stack-card h3{font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:9px}
+  .tag{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:999px;
+    padding:6px 14px;font-size:.9rem;font-weight:700;color:#d7e3f4;
+    transition:border-color .18s ease,color .18s ease}
+  .tag:hover{border-color:var(--accent);color:#fff}
+  .tag.hot{border-color:rgba(233,122,37,.55);color:#ffc79a}
+
+  /* como trabalho */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:30px 24px 26px;overflow:hidden}
+  .step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:8px;right:16px;
+    font-size:3.4rem;font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.07)}
+  .step .icon{margin-bottom:16px}
+  .step h3{font-size:1.12rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.96rem}
+
+  /* chamada final */
+  .cta-box{margin:72px 0 0;text-align:center;border-radius:26px;padding:56px 28px;
+    background:linear-gradient(140deg,rgba(233,122,37,.20),rgba(25,76,127,.38) 58%,rgba(58,123,185,.22));
+    border:1px solid rgba(233,122,37,.35);box-shadow:var(--shadow)}
+  .cta-box h2{margin:0 auto;max-width:560px}
+  .cta-box p{color:#d3e0f2;max-width:580px;margin:16px auto 0}
+  .cta-box .actions{margin-top:30px}
+
+  footer{margin-top:72px;padding:30px 0 44px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    color:var(--faint);font-size:.92rem}
+  footer a{color:var(--muted);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--accent)}
+  .foot-links{display:flex;gap:22px}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.card,.tag{transition:none}
+    .btn:hover,.card:hover{transform:none}
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="kicker">Uberlândia · MG · Brasil</p>
-  <h1>Edvaneo Vieira</h1>
-  <p class="subtitle"><strong>Desenvolvedor Full Stack Sênior</strong> e consultor de tecnologia, automação e IA, com especialidade em mobilidade e rastreamento em tempo real. Transformo processos empresariais em operações mais inteligentes.</p>
-  <a class="cta" href="https://www.linkedin.com/in/edvaneovieira/">Falar comigo no LinkedIn</a>
+<div class="glow" aria-hidden="true"></div>
 
-  <section>
-    <h2>O que eu faço</h2>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <img src="https://avatars.githubusercontent.com/u/7840360?v=4" alt="Foto de Edvaneo Vieira">
+      <span>Edvaneo Vieira<small>Tecnologia · Automação · IA</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções da página">
+      <a href="#o-que-faco">O que eu faço</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#stack">Stack</a>
+      <a href="#como-trabalho">Como trabalho</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/7840360?v=4" alt="Foto de Edvaneo Vieira">
+    <p class="kicker">📍 Uberlândia · MG · Brasil</p>
+    <h1>Olá, eu sou<br><span class="grad">Edvaneo Vieira</span></h1>
+    <p class="role">Desenvolvedor Full Stack Sênior <span>|</span> Consultor de Tecnologia, Automação e IA</p>
+    <p class="subtitle">Especialidade em <strong>mobilidade e rastreamento em tempo real</strong>. Transformo processos empresariais em operações mais inteligentes por meio de tecnologia, automação e inteligência artificial.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/edvaneovieira/">💬 Falar comigo no LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/edvaneovieira">🐙 Ver meu GitHub</a>
+    </div>
+
+    <div class="stats" aria-label="Números em destaque">
+      <div class="stat"><b>30+</b><span>empresas atendidas</span></div>
+      <div class="stat"><b>80 mil+</b><span>downloads de app</span></div>
+      <div class="stat"><b>2019</b><span>mobilidade desde</span></div>
+      <div class="stat"><b>2010</b><span>desenvolvimento desde</span></div>
+    </div>
+  </div>
+
+  <section id="o-que-faco">
+    <div class="sec-head">
+      <p class="sec-kicker">🚀 Serviços</p>
+      <h2>O que eu faço</h2>
+      <p class="sec-sub">Não vendo horas de programação: trabalho como parceiro estratégico para identificar o problema certo, automatizar o que se repete e integrar o que hoje vive em planilhas e conversas.</p>
+    </div>
     <div class="grid">
-      <div class="card"><h3>Consultoria, automação e IA</h3><p>Diagnóstico de processos, gargalos mapeados e roadmap de automação com impacto mensurável.</p></div>
-      <div class="card"><h3>Mobilidade e rastreamento</h3><p>Operação em tempo real, rotas, agendamento e acompanhamento de frotas e passageiros.</p></div>
-      <div class="card"><h3>Desenvolvimento full stack</h3><p>APIs, integrações entre sistemas e aplicações web e mobile, do desenho à entrega.</p></div>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🤖</div>
+        <h3>Consultoria, automação e IA</h3>
+        <p>Diagnóstico de processos, gargalos mapeados e roadmap de automação com impacto mensurável.</p>
+        <ul>
+          <li>Diagnóstico e priorização por impacto</li>
+          <li>Automação de rotinas e integrações</li>
+          <li>IA aplicada ao processo, sem hype</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">📍</div>
+        <h3>Mobilidade e rastreamento</h3>
+        <p>Operação em tempo real, rotas, agendamento e acompanhamento de frotas e passageiros.</p>
+        <ul>
+          <li>Rastreamento em tempo real no mapa</li>
+          <li>Rotas, agendamento e embarque</li>
+          <li>Controle operacional da frota</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">💻</div>
+        <h3>Desenvolvimento full stack</h3>
+        <p>APIs, integrações entre sistemas e aplicações web e mobile, do desenho à entrega.</p>
+        <ul>
+          <li>APIs e integrações entre sistemas</li>
+          <li>Aplicações web e mobile</li>
+          <li>Escopo fechado, entrega medível</li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <section>
-    <h2>Experiência em destaque</h2>
-    <ul>
-      <li>Sistema de agendamento de mobilidade corporativa usado por mais de 30 empresas.</li>
-      <li>Aplicativo de mobilidade urbana com mais de 80 mil downloads e rastreamento em tempo real.</li>
-      <li>Mobilidade corporativa e urbana desde 2019; desenvolvimento web desde 2010.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Stack principal</h2>
-    <div class="tags">
-      <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Fastify</span>
-      <span class="tag">React</span><span class="tag">React Native</span><span class="tag">PostgreSQL</span>
-      <span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span>
-      <span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">APIs REST</span>
+  <section id="experiencia">
+    <div class="sec-head">
+      <p class="sec-kicker">🏆 Trajetória</p>
+      <h2>Experiência em destaque</h2>
+    </div>
+    <div class="xp">
+      <article class="xp-item">
+        <div class="xp-badge"><b>30+</b><span>empresas</span></div>
+        <div>
+          <h3>Mobilidade corporativa</h3>
+          <p>Sistema de agendamento de mobilidade corporativa usado por mais de 30 empresas, com operação acompanhada em tempo real.</p>
+        </div>
+      </article>
+      <article class="xp-item">
+        <div class="xp-badge"><b>80 mil+</b><span>downloads</span></div>
+        <div>
+          <h3>Mobilidade urbana</h3>
+          <p>Aplicativo de mobilidade urbana com mais de 80 mil downloads e rastreamento de motoristas em tempo real com Google Maps e Mapbox.</p>
+        </div>
+      </article>
+      <article class="xp-item">
+        <div class="xp-badge"><b>2010</b><span>desde</span></div>
+        <div>
+          <h3>Desenvolvimento e operação</h3>
+          <p>Desenvolvimento web desde 2010 e atuação em mobilidade corporativa e urbana desde 2019: sistemas de gestão, operações, transporte, logística e automação.</p>
+        </div>
+      </article>
     </div>
   </section>
+
+  <section id="stack">
+    <div class="sec-head">
+      <p class="sec-kicker">🛠️ Tecnologias</p>
+      <h2>Stack principal</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag hot">Node.js</span><span class="tag hot">TypeScript</span><span class="tag">Fastify</span>
+          <span class="tag">PHP</span><span class="tag">Java</span><span class="tag">APIs REST</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Frontend e mobile</h3>
+        <div class="tags">
+          <span class="tag hot">React</span><span class="tag hot">React Native</span>
+          <span class="tag">Vite</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Dados e mensageria</h3>
+        <div class="tags">
+          <span class="tag hot">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL Server</span>
+          <span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">MQTT</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Infraestrutura e automação</h3>
+        <div class="tags">
+          <span class="tag hot">Docker</span><span class="tag">Nginx</span><span class="tag hot">n8n</span>
+          <span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">Swagger/OpenAPI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabalho">
+    <div class="sec-head">
+      <p class="sec-kicker">🎯 Método</p>
+      <h2>Como trabalho</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="icon" aria-hidden="true">🔍</div>
+        <h3>Entender</h3>
+        <p>Mapeio o processo atual e onde ele perde tempo, dinheiro ou controle.</p>
+      </article>
+      <article class="step">
+        <div class="icon" aria-hidden="true">📌</div>
+        <h3>Priorizar</h3>
+        <p>Ordeno as oportunidades por impacto e esforço, sem vender tecnologia pela tecnologia.</p>
+      </article>
+      <article class="step">
+        <div class="icon" aria-hidden="true">🚀</div>
+        <h3>Entregar</h3>
+        <p>Implemento em escopo fechado, com resultado que dá para medir.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="cta-box" id="contato">
+    <h2>Vamos tirar um processo do papel — e da planilha?</h2>
+    <p>Se a sua operação depende de retrabalho manual, conversa solta e controle no escuro, a gente conversa: eu mapeio onde a tecnologia entra primeiro e o que ela devolve em tempo e controle.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/edvaneovieira/">💬 Falar comigo no LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/edvaneovieira">🐙 github.com/edvaneovieira</a>
+    </div>
+  </div>
 
   <footer>
-    Não vendo horas de programação: trabalho como parceiro estratégico para automatizar o que se repete e integrar o que hoje vive em planilhas e conversas.
-    <br><a href="https://www.linkedin.com/in/edvaneovieira/">linkedin.com/in/edvaneovieira</a>
+    <span>© Edvaneo Vieira · Uberlândia, Minas Gerais, Brasil</span>
+    <span class="foot-links">
+      <a href="https://www.linkedin.com/in/edvaneovieira/">LinkedIn</a>
+      <a href="https://github.com/edvaneovieira">GitHub</a>
+    </span>
   </footer>
+
 </main>
 </body>
 </html>
